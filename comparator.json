@@ -4,5 +4,10 @@
   "theorem_names": [
     "LogRankConjecture.lovett_root_rank_bound"
   ],
-  "enable_nanoda": false
+  "enable_nanoda": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
 }
