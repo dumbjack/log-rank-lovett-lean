@@ -1,26 +1,103 @@
-schema_version: "0.4"
-title: "Lovett's Root-Rank Bound for Deterministic Communication Complexity"
-description: >
-  Lean 4 formalization by Gemini Neon of Shachar Lovett's O(sqrt(r) log r) upper bound
-  for the deterministic communication complexity of rank-r Boolean matrices
-  (LogRankConjecture.lovett_root_rank_bound from google-deepmind/formal-conjectures),
-  following Rothvoß's direct hyperplane-rounding proof, Gavinsky–Lovett's almost-monochromatic
-  reduction, and Nisan–Wigderson's rank-halving protocol.
-authors:
-  - name: "Hong Haomiao (洪浩淼)"
-    github: "dumbjack"
-    email: "281856524+dumbjack@users.noreply.github.com"
-  - name: "Gemini Neon"
-    role: "AI formalization"
-source:
-  repository: "https://github.com/google-deepmind/formal-conjectures"
-  file: "FormalConjectures/Wikipedia/LogRankConjecture.lean"
-  theorem: "LogRankConjecture.lovett_root_rank_bound"
-references:
-  - "S. Lovett, Communication is bounded by root of rank, J. ACM 63 (2016), no. 1, Article 1, 1–9."
-  - "T. Rothvoß, A direct proof for Lovett's bound on the communication complexity of low rank matrices, arXiv:1409.6366 (2014)."
-  - "D. Gavinsky and S. Lovett, En route to the log-rank conjecture: New reductions and equivalent formulations, ICALP 2014, 514–524."
-  - "N. Nisan and A. Wigderson, On rank vs. communication complexity, Combinatorica 15 (1995), 557–565."
-lean_version: "leanprover/lean4:v4.36.0"
-mathlib_rev: "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
-license: "Apache-2.0"
+version: v0.4
+project:
+  name: Lovett's Root-Rank Bound for Deterministic Communication Complexity
+  description: Lean 4 formalization by Gemini Neon of Shachar Lovett's O(sqrt(r) log
+    r) upper bound for the deterministic communication complexity of rank-r Boolean
+    matrices (LogRankConjecture.lovett_root_rank_bound from google-deepmind/formal-conjectures),
+    following Rothvoß's direct hyperplane-rounding proof, Gavinsky–Lovett's almost-monochromatic
+    reduction, and Nisan–Wigderson's rank-halving protocol.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - cs.CC
+  - math.CO
+  msc2020:
+  - 68Q17
+  - 15A03
+sources:
+- title: Communication is bounded by root of rank
+  authors:
+  - Shachar Lovett
+  location: J. ACM 63 (2016), no. 1, Article 1, 1–9
+  type: paper
+  relationship: formalizes
+  note: S. Lovett, Communication is bounded by root of rank, J. ACM 63 (2016), no.
+    1, Article 1, 1–9.
+- title: A direct proof for Lovett's bound on the communication complexity of low
+    rank matrices
+  authors:
+  - Thomas Rothvoß
+  location: https://arxiv.org/abs/1409.6366
+  type: paper
+  relationship: background
+  note: T. Rothvoß, A direct proof for Lovett's bound on the communication complexity
+    of low rank matrices, arXiv:1409.6366 (2014).
+- title: 'En route to the log-rank conjecture: New reductions and equivalent formulations'
+  authors:
+  - Dmitry Gavinsky
+  - Shachar Lovett
+  location: ICALP 2014, 514–524
+  type: paper
+  relationship: background
+  note: 'D. Gavinsky and S. Lovett, En route to the log-rank conjecture: New reductions
+    and equivalent formulations, ICALP 2014, 514–524.'
+- title: On rank vs. communication complexity
+  authors:
+  - Noam Nisan
+  - Avi Wigderson
+  location: Combinatorica 15 (1995), 557–565
+  type: paper
+  relationship: background
+  note: N. Nisan and A. Wigderson, On rank vs. communication complexity, Combinatorica
+    15 (1995), 557–565.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/LogRankConjecture.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/LogRankConjecture.lean
+  type: other
+  relationship: adapts
+  note: 'Source of the target statement(s): LogRankConjecture.lovett_root_rank_bound.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/LogRankConjecture.lean
+  relationship: adapts
+  note: Adapted the statement(s) of LogRankConjecture.lovett_root_rank_bound for the
+    standalone challenge.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Shachar Lovett's O(sqrt(r) log r)
+    upper bound for the deterministic communication complexity of rank-r Boolean matrices
+    (LogRankConjecture.lovett_root_rank_bound from google-deepmind/formal-conjectures),
+    following Rothvoß's direct hyperplane-rounding proof, Gavinsky–Lovett's almost-monochromatic
+    reduction, and Nisan–Wigderson's rank-halving protocol.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development, debugging, and verification
+    tool_setup: Lean 4.36.0 with Mathlib, Lake, standalone lean -o re-compilation,
+      axiom checks, and pp.all statement parity checks.
+  notes: Formalized by Gemini Neon under the direction of 洪浩淼 (Hong Haomiao, @dumbjack),
+    who maintains this repository. No independent human review of the proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Independent Lean 4.36.0 re-compilation (lake env lean -o and lake build Challenge
+    Solution), axiom checks, and pp.all target type parity checks passed. No independent
+    human review is claimed.
+alignment:
+  namespace: LogRankConjecture
+  statements:
+  - name: lovett_root_rank_bound
+    status: exact
+    note: Target declaration checked against FormalConjectures/Wikipedia/LogRankConjecture.lean.
